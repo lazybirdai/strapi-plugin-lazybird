@@ -1,0 +1,65 @@
+{
+  "name": "strapi-plugin-lazybird",
+  "version": "1.0.0",
+  "description": "Turn Strapi entries into narrated audio. Pick fields and a voice; the MP3 lands in your Media Library and on the entry.",
+  "keywords": ["strapi", "strapi-plugin", "text-to-speech", "tts", "ai-voice", "narration", "audio", "read-aloud", "accessibility", "lazybird"],
+  "homepage": "https://www.lazybird.app",
+  "bugs": { "url": "https://github.com/lazybirdai/strapi-plugin-lazybird/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/lazybirdai/strapi-plugin-lazybird.git" },
+  "license": "MIT",
+  "author": "Lazybird (https://www.lazybird.app)",
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "source": "./admin/src/index.tsx",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    },
+    "./strapi-server": {
+      "source": "./server/src/index.ts",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "strapi-plugin build",
+    "verify": "strapi-plugin verify",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"test/*.mjs\"",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run verify"
+  },
+  "strapi": {
+    "kind": "plugin",
+    "name": "lazybird",
+    "displayName": "Lazybird Narration",
+    "description": "Turn entries into narrated audio with AI voices in 80 languages.",
+    "icon": "https://www.lazybird.app/logo.png"
+  },
+  "peerDependencies": {
+    "@strapi/design-system": "^2.0.0",
+    "@strapi/icons": "^2.0.0",
+    "@strapi/strapi": "^5.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@strapi/design-system": "^2.7.0",
+    "@strapi/icons": "^2.7.0",
+    "@strapi/sdk-plugin": "^6.1.1",
+    "@strapi/strapi": "^5.68.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.0",
+    "styled-components": "^6.1.8",
+    "typescript": "^5.4.5"
+  },
+  "engines": { "node": ">=20.0.0", "npm": ">=6.0.0" }
+}

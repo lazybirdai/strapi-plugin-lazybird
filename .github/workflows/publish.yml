@@ -1,0 +1,21 @@
+# Publishes to npm on every version tag (1.0.1, no "v") through npm trusted publishing:
+# GitHub's OIDC token signs in, so there is no npm token to renew. Provenance is attached too.
+name: Publish
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm publish --provenance --access public
